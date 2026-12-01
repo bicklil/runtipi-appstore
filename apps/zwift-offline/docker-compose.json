@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json",
+  "services": [
+    {
+      "name": "zwift-offline",
+      "image": "ghcr.io/fatsbrown/zoffline:latest",
+      "isMain": true,
+      "internalPort": 443,
+      "addToMainNetwork": true,
+      "environment": [
+        { "key": "TZ", "value": "${TZ}" }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/storage",
+          "containerPath": "/usr/src/app/zwift-offline/storage"
+        }
+      ],
+      "addPorts": [
+        { "containerPort": 3024, "hostPort": 3024, "udp": true },
+        { "containerPort": 3025, "hostPort": 3025 }
+      ],
+      "extraLabels": {
+        "traefik.enable": "true",
+        "traefik.docker.network": "runtipi_tipi_main_network",
+        "traefik.tcp.routers.zwift-offline-tls.entrypoints": "websecure",
+        "traefik.tcp.routers.zwift-offline-tls.rule": "HostSNI(`us-or-rly101.zwift.com`) || HostSNI(`secure.zwift.com`) || HostSNI(`cdn.zwift.com`) || HostSNI(`launcher.zwift.com`)",
+        "traefik.tcp.routers.zwift-offline-tls.tls.passthrough": "true",
+        "traefik.tcp.routers.zwift-offline-tls.service": "zwift-offline-tls",
+        "traefik.tcp.services.zwift-offline-tls.loadbalancer.server.port": "443",
+        "traefik.http.routers.zwift-offline-http.entrypoints": "web",
+        "traefik.http.routers.zwift-offline-http.rule": "Host(`us-or-rly101.zwift.com`) || Host(`secure.zwift.com`) || Host(`cdn.zwift.com`) || Host(`launcher.zwift.com`)",
+        "traefik.http.routers.zwift-offline-http.service": "zwift-offline-http",
+        "traefik.http.services.zwift-offline-http.loadbalancer.server.port": "80"
+      }
+    }
+  ]
+}

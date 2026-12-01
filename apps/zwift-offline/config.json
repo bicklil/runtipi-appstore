@@ -1,0 +1,20 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "Zwift Offline",
+  "id": "zwift-offline",
+  "min_tipi_version": "4.5.0",
+  "available": true,
+  "short_desc": "Serveur Zwift local (zoffline) pour rouler sur Zwift hors ligne.",
+  "author": "fatsbrown",
+  "port": 9443,
+  "categories": ["gaming"],
+  "description": "zoffline implémente une partie du serveur Zwift pour utiliser Zwift hors ligne. Le trafic HTTPS des domaines Zwift passe par Traefik en mode passthrough jusqu'à zoffline.",
+  "tipi_version": 1,
+  "version": "latest",
+  "source": "https://github.com/fatsbrown/zwift-offline",
+  "website": "https://github.com/fatsbrown/zwift-offline",
+  "exposable": false,
+  "supported_architectures": ["arm64", "amd64"],
+  "dynamic_config": true,
+  "form_fields": []
+}
